@@ -44,7 +44,7 @@ export class ConstructionSite {
       c.fillStyle="#e9b52c";c.beginPath();c.moveTo(-7,-37);c.quadraticCurveTo(-7,-44,0,-44);c.quadraticCurveTo(7,-44,7,-37);c.lineTo(9,-34);c.quadraticCurveTo(0,-32,-9,-34);c.closePath();c.fill();c.stroke();
       c.fillStyle="#f1c49b";c.beginPath();c.ellipse(0,-30,5.8,6.2,0,0,Math.PI*2);c.fill();c.stroke();
       c.fillStyle="#282522";c.fillRect(-2.5,-32,1.3,1.5);c.fillRect(1.5,-32,1.3,1.5);
-      c.strokeStyle="#292722";c.lineWidth:1.5;c.beginPath();c.moveTo(-2,-28);c.quadraticCurveTo(0,-26,2,-28);c.stroke();
+      c.strokeStyle="#292722";c.lineWidth=1.5;c.beginPath();c.moveTo(-2,-28);c.quadraticCurveTo(0,-26,2,-28);c.stroke();
       c.fillStyle=jacket;c.fillRect(-6,-23,12,14);c.strokeRect(-6,-23,12,14);
       c.strokeStyle="#292722";c.lineWidth=1.5;c.beginPath();c.moveTo(-5,-21);c.lineTo(-10,-13);c.lineTo(-8,-10);c.moveTo(5,-21);c.lineTo(10,-13);c.lineTo(8,-10);c.stroke();
       const leg=Math.sin(phase*8)*1.5;c.beginPath();c.moveTo(-3,-9);c.lineTo(-4+leg,-3);c.lineTo(-6+leg,-2);c.moveTo(3,-9);c.lineTo(4-leg,-3);c.lineTo(6-leg,-2);c.stroke();
