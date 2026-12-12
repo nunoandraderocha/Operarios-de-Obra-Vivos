@@ -20,7 +20,7 @@ export class ConstructionSite {
     if (this.crew.length >= 20) return null;
     const id = Math.max(0, ...this.crew.map(w => w.id)) + 1;
     const jobs = ["walk", "hammer", "carry", "dig", "build"];
-    const worker = {id, name:"Operário "+id, x:55+((id*113)%850), speed:id%2?10:0, phase:id*1.17, job:jobs[(id-1)%jobs.length], appearance:{...appearance}};
+    const worker = {id, name:"Operário "+id, x:55+((id*113)%850), speed:id%2?10:0, phase:id*1.17, job:jobs[(id-1)%jobs.length], appearance:{...appearance,custom:true}};
     this.crew.push(worker); this.draw(); return worker;
   }
   removeWorker(id) {
@@ -46,7 +46,7 @@ export class ConstructionSite {
     const bob=job==="walk"||job==="carry"?Math.abs(cycle)*2:Math.abs(action)*1.2;
     const lean=job==="walk"?Math.sin(phase*8)*.035:0;
     c.save();c.translate(x,y-bob);c.rotate(lean);
-    if(this.worker) {
+    if(this.worker && !appearance.custom) {
       const scale=44/this.worker.height,w=this.worker.width*scale,h=this.worker.height*scale;
       c.drawImage(this.worker,-w/2,-h,w,h);
     } else {
