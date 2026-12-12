@@ -29,5 +29,7 @@ Executar `npm test`. Os testes são executados automaticamente em cada push para
 - PASS (estrutura) — formulário permite escolher cores do capacete, jardineiras, botas e luvas, além de bigode e utilização de luvas.
 - PASS (implementação) — botão adiciona operário vetorial individual com uniforme personalizado e ciclo de trabalho.
 - PASS (implementação) — lista permite selecionar e eliminar operários individualmente.
-- PASS (limites) — equipa limitada a 20 elementos e mantém pelo menos um operário.
+- PASS (testes automatizados) — adiciona operário com as opções de equipamento escolhidas.
+- PASS (testes automatizados) — limita a equipa a 20 elementos e mantém pelo menos um operário.
+- PASS (testes automatizados) — remove apenas o elemento selecionado.
 - PENDENTE — validação visual manual em browser e telemóvel.
