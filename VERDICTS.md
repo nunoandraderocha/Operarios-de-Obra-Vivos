@@ -4,7 +4,7 @@
 - PASS — bounding box exata com margem configurável.
 - PASS — imagem vazia e fundo branco/transparente não geram recorte falso.
 - PASS — limites da imagem respeitados.
-- PASS — poeira isolada é ignorada; componentes relevantes separados são preservados.
+- PASS — poeira isolada é ignorada; componentes relevantes (a partir de 5 píxeis) separados são preservados.
 - PASS — linhas finas e traços escuros são incluídos.
 - PASS — dados e dimensões inválidos produzem erro explícito.
 - Implementação: deteção de pixels visíveis + componentes ligados de 8 direções; o canvas de saída usa exclusivamente os limites encontrados.
