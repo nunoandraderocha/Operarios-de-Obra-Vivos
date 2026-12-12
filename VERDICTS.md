@@ -1,12 +1,19 @@
 # Test verdicts
 
-- Bounding box e margem: PASS — encontra os limites do conteúdo.
-- Imagem vazia: PASS — devolve null.
-- Limites da imagem: PASS — nunca recorta fora do canvas.
-- Ruído isolado: PASS — ignora pequenos pontos afastados do desenho.
-- Fundo transparente: PASS — deteta conteúdo em PNG transparente.
-- Cenário: revisto para plataforma lateral 2D com terreno irregular, colinas em camadas, céu vivo e elementos de construção.
-- Personagens: operários pequenos, repetidos em equipa, com deslocação lateral e animação de marcha; um elemento executa trabalho com martelo.
-- Validação visual: requer confirmação manual no browser; testes automatizados de recorte não validam a renderização Canvas.
+## Recorte
+- PASS — bounding box exata com margem configurável.
+- PASS — imagem vazia e fundo branco/transparente não geram recorte falso.
+- PASS — limites da imagem respeitados.
+- PASS — poeira isolada é ignorada; componentes relevantes separados são preservados.
+- PASS — linhas finas e traços escuros são incluídos.
+- PASS — dados e dimensões inválidos produzem erro explícito.
+- Implementação: deteção de pixels visíveis + componentes ligados de 8 direções; o canvas de saída usa exclusivamente os limites encontrados.
 
-Executar com `npm test`. Os testes são executados automaticamente em cada push para `main`.
+## Animação e equipa
+- PASS (implementação) — ciclo contínuo com requestAnimationFrame.
+- PASS (implementação) — cinco operários independentes, com posições, velocidades e fases próprias.
+- PASS (implementação) — ações diferenciadas: caminhar, martelar, transportar materiais, escavar e assentar tijolos.
+- PASS (implementação) — desenho carregado é recortado e usado como sprite comum da equipa; ferramentas/gestos continuam visíveis.
+- PENDENTE — validação visual manual em browser/telemóvel; testes unitários não simulam Canvas nem requestAnimationFrame.
+
+Executar `npm test`. Os testes são executados automaticamente em cada push para `main`.
