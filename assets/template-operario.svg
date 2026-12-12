@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800"><rect width="100%" height="100%" fill="white"/><g stroke="#222" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="white"><path d="M205 160 Q205 65 300 65 Q395 65 395 160 L405 190 L195 190Z"/><path d="M175 178 Q300 140 425 178 L430 205 Q300 225 170 205Z"/><path d="M250 185 L350 185 L365 255 Q410 275 435 330 L405 470 L365 455 L360 385 L380 520 L350 660 L305 660 L295 500 L280 660 L235 660 L220 520 L235 385 L230 455 L195 470 L165 330 Q190 275 235 255Z"/><path d="M235 255 L300 300 L365 255 L350 430 L250 430Z"/><path d="M270 305 L330 305 L330 395 L270 395Z"/><path d="M235 270 L180 310 L145 420 Q140 450 165 455 Q190 458 198 430 L230 355"/><path d="M365 270 L420 310 L455 420 Q460 450 435 455 Q410 458 402 430 L370 355"/><path d="M235 650 L225 710 L175 730 Q155 740 165 760 L285 760 L290 720 L280 650"/><path d="M365 650 L375 710 L425 730 Q445 740 435 760 L315 760 L310 720 L320 650"/><path d="M270 230 Q300 250 330 230"/><path d="M270 220 L285 220 M315 220 L330 220"/><path d="M275 245 Q300 265 325 245"/><path d="M265 245 Q250 270 230 255 M335 245 Q350 270 370 255"/><path d="M165 420 L190 445 M435 420 L410 445"/></g><g fill="none" stroke="#777" stroke-width="4" stroke-dasharray="9 8"><path d="M300 20 V780"/></g><g fill="#222" font-family="sans-serif" font-size="24" text-anchor="middle"><text x="300" y="790">PINTA O TEU OPERÁRIO!</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="760" viewBox="0 0 600 760">
+  <rect width="600" height="760" fill="#fff"/>
+  <g fill="#fff" stroke="#222" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- capacete grande e simples -->
+    <path d="M205 170 Q205 75 300 75 Q395 75 395 170 Z"/>
+    <path d="M175 170 Q300 135 425 170 L435 198 Q300 225 165 198 Z"/>
+    <!-- cabeça -->
+    <path d="M235 205 Q300 180 365 205 L360 295 Q300 345 240 295 Z"/>
+    <!-- olhos e sorriso -->
+    <path d="M270 250 L270 252 M330 250 L330 252" fill="none"/>
+    <path d="M275 280 Q300 300 325 280" fill="none"/>
+    <!-- bigode -->
+    <path d="M278 270 Q258 258 250 275 Q266 292 295 282 Q300 278 305 282 Q334 292 350 275 Q342 258 322 270 Q300 282 278 270 Z"/>
+    <!-- tronco e alças -->
+    <path d="M235 325 Q195 340 175 385 L145 505 Q140 530 165 540 L205 548 L225 460 L220 650 Q300 675 380 650 L375 460 L395 548 L435 540 Q460 530 455 505 L425 385 Q405 340 365 325 L340 350 L300 380 L260 350 Z"/>
+    <path d="M255 335 L255 430 L345 430 L345 335" fill="none"/>
+    <path d="M255 390 L345 390" fill="none"/>
+    <path d="M270 455 L330 455 L330 515 L270 515 Z"/>
+    <!-- braços e luvas -->
+    <path d="M175 390 L115 485 L95 535 Q90 560 112 570 Q135 578 150 550 L220 455"/>
+    <path d="M425 390 L485 485 L505 535 Q510 560 488 570 Q465 578 450 550 L380 455"/>
+    <path d="M95 535 Q75 555 90 585 Q105 610 130 590 L150 565"/>
+    <path d="M505 535 Q525 555 510 585 Q495 610 470 590 L450 565"/>
+    <!-- pernas e botas -->
+    <path d="M230 645 L220 700 L185 715 Q160 725 170 745 L285 745 L295 700 L295 655"/>
+    <path d="M370 645 L380 700 L415 715 Q440 725 430 745 L315 745 L305 700 L305 655"/>
+  </g>
+</svg>
