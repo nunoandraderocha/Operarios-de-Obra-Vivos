@@ -17,3 +17,10 @@
 - PENDENTE — validação visual manual em browser/telemóvel; testes unitários não simulam Canvas nem requestAnimationFrame.
 
 Executar `npm test`. Os testes são executados automaticamente em cada push para `main`.
+
+
+## Uniformização do molde e personagens
+- PASS (estrutura) — molde imprimível redesenhado com a mesma silhueta, proporções e estilo visual dos operários de demonstração.
+- PASS (implementação) — todos os operários usam a mesma escala, posição de pés, ciclo de balanço e movimento de corpo.
+- PASS (implementação) — ferramentas e objetos são camadas de ação, separadas do sprite base.
+- PENDENTE — confirmação visual no browser com um desenho real carregado.
