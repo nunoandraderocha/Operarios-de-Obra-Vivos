@@ -79,7 +79,7 @@ export class ConstructionSite {
       c.fillStyle="#85817a";c.fillRect(16,-35+swing,7,3);c.fillStyle="#b97843";c.beginPath();c.ellipse(14,0,7,2.5,0,0,Math.PI*2);c.fill();
     } else if(job==="carry") {
       c.beginPath();c.moveTo(-5,-19);c.lineTo(-9,-14);c.moveTo(5,-19);c.lineTo(9,-14);c.stroke();
-      c.fillStyle="#b97843";c.fillRect(-7,-24,14,7);c.strokeStyle="#76502e";c.lineWidth:.8;c.strokeRect(-7,-24,14,7);
+      c.fillStyle="#b97843";c.fillRect(-7,-24,14,7);c.strokeStyle="#76502e";c.lineWidth=.8;c.strokeRect(-7,-24,14,7);
     } else if(job==="build") {
       const raise=Math.max(0,Math.sin(phase*3))*4;c.beginPath();c.moveTo(-5,-19);c.lineTo(-9,-13);c.moveTo(5,-19);c.lineTo(9,-27-raise);c.stroke();
       c.fillStyle="#b85e3b";c.fillRect(8,-31-raise,10,5);
