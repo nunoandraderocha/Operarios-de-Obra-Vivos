@@ -1,10 +1,121 @@
-export class ConstructionSite{constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext("2d");this.worker=null;this.t=0;this.running=false;this.frame=this.frame.bind(this)}setWorker(source){this.worker=source;this.worker.onload=()=>{};this.workerReady=true}start(){if(this.running)return;this.running=true;requestAnimationFrame(this.frame)}frame(){if(!this.running)return;this.t+=.016;this.draw();requestAnimationFrame(this.frame)}draw(){const c=this.ctx,w=this.canvas.width,h=this.canvas.height,t=this.t;c.clearRect(0,0,w,h);const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#bfe5ee");sky.addColorStop(1,"#f8e6b7");c.fillStyle=sky;c.fillRect(0,0,w,h);c.fillStyle="#e4c78c";c.fillRect(0,390,w,150);c.fillStyle="#b28b54";c.fillRect(0,440,w,100);for(let i=0;i<16;i++){c.fillStyle=i%2?"#c58a43":"#d99d50";c.fillRect(35+i*58,410+(i%3)*25,48,22)}
-// Building frame and brickwork
-c.fillStyle="#d6d1c3";c.fillRect(590,210,260,230);c.fillStyle="#f2e8d1";c.fillRect(610,230,220,210);c.strokeStyle="#8b7557";c.lineWidth=9;c.strokeRect(590,210,260,230);c.fillStyle="#b65d36";for(let row=0;row<5;row++){for(let col=0;col<7;col++){if((row+col)%4!==0)c.fillRect(595+col*36+(row%2)*10,375-row*27,31,20)}}c.fillStyle="#a54e2f";c.beginPath();c.moveTo(575,215);c.lineTo(720,115);c.lineTo(865,215);c.closePath();c.fill();c.strokeStyle="#70452f";c.lineWidth=5;c.stroke();
-// Crane
-c.strokeStyle="#e1a51e";c.lineWidth=13;c.beginPath();c.moveTo(470,390);c.lineTo(470,75);c.lineTo(790,75);c.stroke();c.lineWidth=5;c.beginPath();c.moveTo(470,75);c.lineTo(405,115);c.moveTo(470,75);c.lineTo(520,115);c.moveTo(760,75);c.lineTo(760,170);c.stroke();c.fillStyle="#e1a51e";c.fillRect(450,60,40,25);
-// Excavator moving
-const ex=70+Math.sin(t*.55)*35;c.save();c.translate(ex,0);c.fillStyle="#343b3c";c.fillRect(10,398,115,28);for(let i=0;i<5;i++){c.beginPath();c.arc(22+i*22,412,9,0,Math.PI*2);c.fillStyle="#9da3a0";c.fill()}c.fillStyle="#e5b323";c.fillRect(30,355,80,48);c.fillRect(75,330,38,35);c.fillStyle="#b9e0e7";c.fillRect(84,336,23,19);c.strokeStyle="#e5b323";c.lineWidth=13;c.beginPath();c.moveTo(43,360);c.lineTo(5,315);c.lineTo(-12,345);c.stroke();c.fillStyle="#343b3c";c.fillRect(-24,340,26,9);c.restore();
-// worker sprite / fallback
-const bob=Math.sin(t*5)*3;if(this.worker){const maxW=105,maxH=180,scale=Math.min(maxW/this.worker.width,maxH/this.worker.height);c.drawImage(this.worker,300,245+bob,this.worker.width*scale,this.worker.height*scale)}else{c.fillStyle="#e6b323";c.fillRect(315,270+bob,55,75);c.fillStyle="#f1c7a0";c.beginPath();c.arc(342,250+bob,23,0,Math.PI*2);c.fill();c.fillStyle="#e6b323";c.fillRect(318,222+bob,48,12);c.fillStyle="#333";c.fillRect(330,247+bob,5,4);c.fillRect(349,247+bob,5,4);c.fillStyle="#333";c.fillRect(326,264+bob,34,8);c.fillRect(320,345+bob,15,58);c.fillRect(350,345+bob,15,58);c.fillStyle="#5c4a36";c.fillRect(312,397,28,12);c.fillRect(347,397,28,12)}c.fillStyle="#25251f";c.font="bold 17px system-ui";c.fillText("OBRA EM PROGRESSO",24,35);c.font="14px system-ui";c.fillText("A equipa está a construir!",24,57);
-}}
+export class ConstructionSite {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.worker = null;
+    this.t = 0;
+    this.running = false;
+    this.frame = this.frame.bind(this);
+    this.terrain = [
+      [0,390],[75,365],[145,378],[220,345],[300,365],[380,330],
+      [470,355],[555,340],[640,370],[720,345],[810,370],[900,350],[960,365]
+    ];
+    this.crew = [
+      {x:90,speed:22,phase:0,job:"walk"},
+      {x:210,speed:18,phase:1.8,job:"hammer"},
+      {x:455,speed:25,phase:3.1,job:"walk"},
+      {x:730,speed:20,phase:4.4,job:"walk"}
+    ];
+  }
+  setWorker(source) { this.worker = source; }
+  start() {
+    if (this.running) return;
+    this.running = true;
+    requestAnimationFrame(this.frame);
+  }
+  frame() {
+    if (!this.running) return;
+    this.t += 0.016;
+    this.draw();
+    requestAnimationFrame(this.frame);
+  }
+  groundY(x) {
+    for (let i=1;i<this.terrain.length;i++) {
+      const a=this.terrain[i-1], b=this.terrain[i];
+      if (x<=b[0]) {
+        const f=(x-a[0])/(b[0]-a[0]);
+        return a[1]+(b[1]-a[1])*f;
+      }
+    }
+    return 365;
+  }
+  pathTerrain() {
+    const c=this.ctx;
+    c.beginPath(); c.moveTo(0,540); c.lineTo(this.terrain[0][0],this.terrain[0][1]);
+    for (let i=1;i<this.terrain.length;i++) c.lineTo(this.terrain[i][0],this.terrain[i][1]);
+    c.lineTo(960,540); c.closePath();
+  }
+  drawCloud(x,y,s=1) {
+    const c=this.ctx;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle="#fff7df";
+    c.beginPath();c.arc(0,8,18,0,Math.PI*2);c.arc(22,0,24,0,Math.PI*2);c.arc(48,9,17,0,Math.PI*2);c.fill();c.restore();
+  }
+  drawWorker(x,y,phase,job="walk",index=0) {
+    const c=this.ctx, bob=job==="walk"?Math.abs(Math.sin(phase*8))*2:Math.sin(phase*5)*1.5;
+    c.save();c.translate(x,y+bob);
+    if (this.worker) {
+      const scale=Math.min(34/this.worker.width,48/this.worker.height);
+      const w=this.worker.width*scale,h=this.worker.height*scale;
+      c.drawImage(this.worker,-w/2,-h,w,h);
+    } else {
+      const jacket=["#e9b52c","#e56d36","#e9b52c","#4d9c83"][index%4];
+      // Tiny, friendly lemming-like site worker.
+      c.fillStyle="#34312c";c.fillRect(-7,-8,5,9);c.fillRect(2,-8,5,9);
+      c.fillStyle="#4a392d";c.fillRect(-9,0,8,3);c.fillRect(1,0,9,3);
+      c.fillStyle=jacket;c.fillRect(-9,-25,18,18);
+      c.fillStyle="#f1c49b";c.beginPath();c.arc(0,-31,8,0,Math.PI*2);c.fill();
+      c.fillStyle="#e9b52c";c.fillRect(-10,-40,20,5);c.fillRect(-7,-46,14,7);
+      c.fillStyle="#282522";c.fillRect(-4,-33,2,2);c.fillRect(3,-33,2,2);
+      c.strokeStyle="#f1c49b";c.lineWidth=3;c.lineCap="round";
+      const swing=Math.sin(phase*8)*5;
+      c.beginPath();c.moveTo(-7,-22);c.lineTo(-12,-15+swing);c.moveTo(7,-22);c.lineTo(12,-15-swing);c.stroke();
+    }
+    if(job==="hammer") {
+      c.strokeStyle="#5b4631";c.lineWidth=3;c.beginPath();c.moveTo(9,-20);c.lineTo(15,-37+Math.sin(phase*5)*5);c.stroke();
+      c.fillStyle="#85817a";c.fillRect(11,-41+Math.sin(phase*5)*5,10,5);
+    }
+    c.restore();
+  }
+  draw() {
+    const c=this.ctx,w=this.canvas.width,h=this.canvas.height,t=this.t;
+    c.clearRect(0,0,w,h);
+    // Bright, playful side-scrolling game sky.
+    const sky=c.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,"#65c8ed");sky.addColorStop(1,"#d8f0d7");
+    c.fillStyle=sky;c.fillRect(0,0,w,h);
+    c.fillStyle="#fff0a6";c.beginPath();c.arc(825,92,42,0,Math.PI*2);c.fill();
+    this.drawCloud(105+Math.sin(t*.12)*12,105,.9);
+    this.drawCloud(430+Math.sin(t*.09)*18,145,.7);
+    this.drawCloud(690+Math.sin(t*.1)*10,70,1.1);
+    // Distant rolling hills.
+    c.fillStyle="#91c77d";c.beginPath();c.moveTo(0,340);c.quadraticCurveTo(180,230,340,330);c.quadraticCurveTo(560,210,740,320);c.quadraticCurveTo(850,260,960,315);c.lineTo(960,540);c.lineTo(0,540);c.fill();
+    c.fillStyle="#6cae69";c.beginPath();c.moveTo(0,380);c.quadraticCurveTo(160,295,330,375);c.quadraticCurveTo(520,285,690,375);c.quadraticCurveTo(830,310,960,375);c.lineTo(960,540);c.lineTo(0,540);c.fill();
+    // Earth platform with a chunky, game-like grass lip.
+    this.pathTerrain();c.fillStyle="#9a6038";c.fill();
+    this.pathTerrain();c.save();c.clip();c.fillStyle="#b97843";
+    for(let y=395;y<560;y+=28){for(let x=0;x<1000;x+=44){c.fillRect(x+((y/28)%2)*18,y,31,16);}}
+    c.restore();
+    c.beginPath();c.moveTo(this.terrain[0][0],this.terrain[0][1]);
+    for(const p of this.terrain.slice(1))c.lineTo(p[0],p[1]);
+    c.strokeStyle="#5d9d43";c.lineWidth=13;c.lineJoin="round";c.stroke();
+    c.strokeStyle="#b4d86c";c.lineWidth=4;c.stroke();
+    // Small construction outpost and scaffold, integrated into the landscape.
+    c.fillStyle="#d7a45c";c.fillRect(585,250,155,105);
+    c.fillStyle="#b85e3b";for(let r=0;r<3;r++)for(let col=0;col<5;col++)c.fillRect(590+col*30+(r%2)*8,310-r*25,25,18);
+    c.strokeStyle="#72533b";c.lineWidth=6;c.strokeRect(580,245,165,115);
+    c.strokeStyle="#e8b52d";c.lineWidth=7;c.beginPath();c.moveTo(660,245);c.lineTo(660,165);c.lineTo(820,165);c.stroke();
+    c.lineWidth=3;c.beginPath();c.moveTo(805,165);c.lineTo(805,225);c.stroke();
+    c.fillStyle="#e8b52d";c.fillRect(795,220,20,12);
+    // Timber ladder leaning on the worksite.
+    c.strokeStyle="#b27a43";c.lineWidth=5;c.beginPath();c.moveTo(770, this.groundY(770));c.lineTo(795, this.groundY(795)-75);c.moveTo(790,this.groundY(790));c.lineTo(815,this.groundY(815)-75);c.stroke();
+    for(let i=1;i<5;i++){const x=775+i*4.5,y=this.groundY(x)-i*15;c.beginPath();c.moveTo(x,y);c.lineTo(x+20,y-2);c.stroke();}
+    // Moving crew: little workers crossing the uneven terrain.
+    this.crew.forEach((worker,i)=>{
+      const x=35+((worker.x-35+this.t*worker.speed)%890);
+      this.drawWorker(x,this.groundY(x),t+worker.phase,worker.job,i);
+    });
+    // Signpost and playful game HUD.
+    c.fillStyle="#f8e6a5";c.fillRect(22,22,190,43);c.strokeStyle="#57432e";c.lineWidth=3;c.strokeRect(22,22,190,43);
+    c.fillStyle="#3b342b";c.font="bold 17px system-ui";c.fillText("ESTALEIRO  •  NÍVEL 1",33,49);
+    c.fillStyle="#fff7df";c.font="bold 13px system-ui";c.fillText("PEQUENOS, MAS TRABALHADORES!",620,510);
+  }
+}
