@@ -29,41 +29,42 @@ export class ConstructionSite {
   }
   drawCloud(x,y,s=1){const c=this.ctx;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle="#fff7df";c.beginPath();c.arc(0,8,18,0,Math.PI*2);c.arc(22,0,24,0,Math.PI*2);c.arc(48,9,17,0,Math.PI*2);c.fill();c.restore();}
   drawWorker(x,y,phase,job,index=0) {
-    const c=this.ctx, cycle=Math.sin(phase*7), action=Math.sin(phase*5);
-    c.save();c.translate(x,y+(job==="walk"?Math.abs(cycle)*2:Math.abs(action)*.7));
-    if(job==="walk"||job==="carry") {
-      const leg=Math.sin(phase*8)*3;
-      c.strokeStyle="#34312c";c.lineWidth=4;c.lineCap="round";c.beginPath();
-      c.moveTo(-3,-8);c.lineTo(-4+leg,-1);c.moveTo(3,-8);c.lineTo(4-leg,-1);c.stroke();
-    } else {c.fillStyle="#34312c";c.fillRect(-6,-5,5,5);c.fillRect(2,-5,5,5);}
+    const c=this.ctx,cycle=Math.sin(phase*7),action=Math.sin(phase*5);
+    // Todos usam a mesma escala, silhueta e ciclo de animação.
+    const bob=job==="walk"||job==="carry"?Math.abs(cycle)*2:Math.abs(action)*1.2;
+    const lean=job==="walk"?Math.sin(phase*8)*.035:0;
+    c.save();c.translate(x,y-bob);c.rotate(lean);
     if(this.worker) {
-      const scale=Math.min(31/this.worker.width,37/this.worker.height),w=this.worker.width*scale,h=this.worker.height*scale;
+      const scale=44/this.worker.height,w=this.worker.width*scale,h=this.worker.height*scale;
       c.drawImage(this.worker,-w/2,-h,w,h);
     } else {
       const jacket=["#e9b52c","#e56d36","#4d9c83","#d65b48","#e1a83b"][index%5];
-      c.fillStyle=jacket;c.fillRect(-8,-25,16,17);
-      c.fillStyle="#f1c49b";c.beginPath();c.arc(0,-31,7,0,Math.PI*2);c.fill();
-      c.fillStyle="#e9b52c";c.fillRect(-9,-39,18,4);c.fillRect(-6,-44,12,6);
-      c.fillStyle="#282522";c.fillRect(-3,-32,2,2);c.fillRect(2,-32,2,2);
+      // Personagem de demonstração com as mesmas proporções do molde imprimível.
+      c.strokeStyle="#292722";c.lineWidth=1.5;c.lineCap="round";c.lineJoin="round";
+      c.fillStyle="#e9b52c";c.beginPath();c.moveTo(-7,-37);c.quadraticCurveTo(-7,-44,0,-44);c.quadraticCurveTo(7,-44,7,-37);c.lineTo(9,-34);c.quadraticCurveTo(0,-32,-9,-34);c.closePath();c.fill();c.stroke();
+      c.fillStyle="#f1c49b";c.beginPath();c.ellipse(0,-30,5.8,6.2,0,0,Math.PI*2);c.fill();c.stroke();
+      c.fillStyle="#282522";c.fillRect(-2.5,-32,1.3,1.5);c.fillRect(1.5,-32,1.3,1.5);
+      c.strokeStyle="#292722";c.lineWidth:1.5;c.beginPath();c.moveTo(-2,-28);c.quadraticCurveTo(0,-26,2,-28);c.stroke();
+      c.fillStyle=jacket;c.fillRect(-6,-23,12,14);c.strokeRect(-6,-23,12,14);
+      c.strokeStyle="#292722";c.lineWidth=1.5;c.beginPath();c.moveTo(-5,-21);c.lineTo(-10,-13);c.lineTo(-8,-10);c.moveTo(5,-21);c.lineTo(10,-13);c.lineTo(8,-10);c.stroke();
+      const leg=Math.sin(phase*8)*1.5;c.beginPath();c.moveTo(-3,-9);c.lineTo(-4+leg,-3);c.lineTo(-6+leg,-2);c.moveTo(3,-9);c.lineTo(4-leg,-3);c.lineTo(6-leg,-2);c.stroke();
     }
-    c.strokeStyle="#f1c49b";c.lineWidth=3;c.lineCap="round";
+    // Ferramentas e objetos são camadas da ação, independentes do desenho-base.
+    c.strokeStyle="#f1c49b";c.lineWidth=2.2;c.lineCap="round";
     if(job==="hammer") {
-      const lift=Math.sin(phase*5)*7;c.beginPath();c.moveTo(6,-22);c.lineTo(13,-31-lift);c.stroke();
-      c.strokeStyle="#72533b";c.lineWidth=3;c.beginPath();c.moveTo(13,-31-lift);c.lineTo(19,-40-lift);c.stroke();
-      c.fillStyle="#85817a";c.fillRect(15,-43-lift,10,5);
+      const lift=Math.sin(phase*5)*5;c.beginPath();c.moveTo(5,-20);c.lineTo(10,-28-lift);c.stroke();
+      c.strokeStyle="#72533b";c.lineWidth=2.4;c.beginPath();c.moveTo(10,-28-lift);c.lineTo(15,-36-lift);c.stroke();
+      c.fillStyle="#85817a";c.fillRect(12,-38-lift,8,4);
     } else if(job==="dig") {
-      const swing=Math.sin(phase*5)*8;c.beginPath();c.moveTo(6,-22);c.lineTo(13,-28+swing);c.stroke();
-      c.strokeStyle="#72533b";c.lineWidth=3;c.beginPath();c.moveTo(13,-28+swing);c.lineTo(22,-35+swing);c.stroke();
-      c.fillStyle="#85817a";c.fillRect(19,-38+swing,8,4);
-      c.fillStyle="#b97843";c.beginPath();c.ellipse(17,0,8,3,0,0,Math.PI*2);c.fill();
+      const swing=Math.sin(phase*5)*5;c.beginPath();c.moveTo(5,-20);c.lineTo(10,-26+swing);c.stroke();
+      c.strokeStyle="#72533b";c.lineWidth=2.4;c.beginPath();c.moveTo(10,-26+swing);c.lineTo(18,-33+swing);c.stroke();
+      c.fillStyle="#85817a";c.fillRect(16,-35+swing,7,3);c.fillStyle="#b97843";c.beginPath();c.ellipse(14,0,7,2.5,0,0,Math.PI*2);c.fill();
     } else if(job==="carry") {
-      c.beginPath();c.moveTo(-6,-22);c.lineTo(-12,-16);c.moveTo(6,-22);c.lineTo(12,-16);c.stroke();
-      c.fillStyle="#b97843";c.fillRect(-8,-23,16,8);c.strokeStyle="#76502e";c.lineWidth=1;c.strokeRect(-8,-23,16,8);
+      c.beginPath();c.moveTo(-5,-19);c.lineTo(-9,-14);c.moveTo(5,-19);c.lineTo(9,-14);c.stroke();
+      c.fillStyle="#b97843";c.fillRect(-7,-24,14,7);c.strokeStyle="#76502e";c.lineWidth:.8;c.strokeRect(-7,-24,14,7);
     } else if(job==="build") {
-      const raise=Math.max(0,Math.sin(phase*3))*5;c.beginPath();c.moveTo(-6,-22);c.lineTo(-12,-15);c.moveTo(6,-22);c.lineTo(11,-31-raise);c.stroke();
-      c.fillStyle="#b85e3b";c.fillRect(10,-36-raise,12,6);
-    } else {
-      const swing=cycle*4;c.beginPath();c.moveTo(-7,-22);c.lineTo(-11,-15+swing);c.moveTo(7,-22);c.lineTo(11,-15-swing);c.stroke();
+      const raise=Math.max(0,Math.sin(phase*3))*4;c.beginPath();c.moveTo(-5,-19);c.lineTo(-9,-13);c.moveTo(5,-19);c.lineTo(9,-27-raise);c.stroke();
+      c.fillStyle="#b85e3b";c.fillRect(8,-31-raise,10,5);
     }
     c.restore();
   }
