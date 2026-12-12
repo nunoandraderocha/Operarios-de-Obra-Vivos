@@ -29,7 +29,7 @@ export function findContentBounds(imageData, width, height, threshold = 24, padd
   }
   if(!components.length)return null;
   components.sort((a,b)=>b.area-a.area);
-  const largest=components[0].area,minimum=largest<10?1:Math.max(3,largest*.005);
+  const largest=components[0].area,minimum=largest<10?1:Math.max(5,largest*.01);
   const relevant=components.filter(component=>component.area>=minimum);
   const x=Math.max(0,Math.min(...relevant.map(v=>v.minX))-padding);
   const y=Math.max(0,Math.min(...relevant.map(v=>v.minY))-padding);
