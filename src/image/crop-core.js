@@ -39,7 +39,7 @@ export function findContentBounds(imageData, width, height, threshold = 24, padd
   components.sort((a,b)=>b.area-a.area);
   const largest=components[0].area;
   // Mantém detalhes relevantes (mãos, botas, capacete) mas rejeita poeiras.
-  const relevant=components.filter(c=>c.area>=Math.max(3,largest*0.006));
+  const relevant=components.filter(c=>c.area>=(largest < 10 ? 1 : Math.max(5,largest*0.01)));
   const minX=Math.max(0,Math.min(...relevant.map(c=>c.minX))-padding);
   const minY=Math.max(0,Math.min(...relevant.map(c=>c.minY))-padding);
   const maxX=Math.min(width-1,Math.max(...relevant.map(c=>c.maxX))+padding);
