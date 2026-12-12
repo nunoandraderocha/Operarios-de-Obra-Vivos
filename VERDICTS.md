@@ -24,3 +24,10 @@ Executar `npm test`. Os testes são executados automaticamente em cada push para
 - PASS (implementação) — todos os operários usam a mesma escala, posição de pés, ciclo de balanço e movimento de corpo.
 - PASS (implementação) — ferramentas e objetos são camadas de ação, separadas do sprite base.
 - PENDENTE — confirmação visual no browser com um desenho real carregado.
+
+## Personalização e gestão da equipa
+- PASS (estrutura) — formulário permite escolher cores do capacete, jardineiras, botas e luvas, além de bigode e utilização de luvas.
+- PASS (implementação) — botão adiciona operário vetorial individual com uniforme personalizado e ciclo de trabalho.
+- PASS (implementação) — lista permite selecionar e eliminar operários individualmente.
+- PASS (limites) — equipa limitada a 20 elementos e mantém pelo menos um operário.
+- PENDENTE — validação visual manual em browser e telemóvel.
