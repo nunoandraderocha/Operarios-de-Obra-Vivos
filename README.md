@@ -32,4 +32,4 @@ O workflow `.github/workflows/deploy.yml` publica automaticamente a raiz do repo
 
 ## Limitações atuais
 
-O recorte automático foi otimizado para desenhos com fundo branco ou muito claro. A animação atual move o personagem no cenário, mas ainda não interpreta articulações nem anima braços e pernas separadamente.
+O recorte automático foi otimizado para desenhos com fundo branco ou muito claro. O molde usa a mesma silhueta e proporções dos operários do cenário. Todos partilham a mesma escala e ciclo de movimento; ferramentas e objetos são camadas independentes da ação. A animação ainda não interpreta articulações do desenho carregado.
