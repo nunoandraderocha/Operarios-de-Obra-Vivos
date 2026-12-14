@@ -31,3 +31,17 @@ test("elimina apenas o operário selecionado e mantém pelo menos um",()=>{
   assert.equal(site.crew.length,1);
   assert.equal(site.removeWorker(site.crew[0].id),false);
 });
+
+test("o desenho personalizado afeta apenas o primeiro operário",()=>{
+  const site=makeSite(),drawing={width:100,height:200};
+  assert.equal(site.setWorker(drawing),true);
+  assert.equal(site.crew[0].customImage,drawing);
+  assert.equal(site.crew.slice(1).every(w=>!w.customImage),true);
+  site.setWorker(null);
+  assert.equal(site.crew[0].customImage,undefined);
+  assert.equal(site.crew.slice(1).every(w=>!w.customImage),true);
+});
+test("os operários iniciais usam capacete amarelo e colete laranja",()=>{
+  const site=makeSite();
+  assert.equal(site.crew.every(w=>w.appearance.helmet==="#e9b949"&&w.appearance.overalls==="#e56d36"),true);
+});
