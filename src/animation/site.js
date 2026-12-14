@@ -4,14 +4,18 @@ export class ConstructionSite {
     this.ctx = canvas.getContext("2d");
     this.t = 0;
     this.running = false;
+    this.spriteReady = false;
+    this.spriteSheet = new Image();
+    this.spriteSheet.onload = () => { this.spriteReady = true; this.crew.forEach(w => { if(w.appearance?.custom) w.tintedSprite=this.tintSprite(w.appearance); }); this.draw(); };
+    this.spriteSheet.src = new URL('../../assets/worker-sprites.webp', import.meta.url).href;
     this.frame = this.frame.bind(this);
     this.terrain = [[0,390],[75,365],[145,378],[220,345],[300,365],[380,330],[470,355],[555,340],[640,370],[720,345],[810,370],[900,350],[960,365]];
     this.crew = [
-      {id:1,name:"Operário 1",x:90,speed:17,phase:0,job:"walk",appearance:{helmet:"#e9b949",overalls:"#4d9c83",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}},
-      {id:2,name:"Operário 2",x:210,speed:0,phase:1.8,job:"hammer",appearance:{helmet:"#e56d36",overalls:"#d65b48",boots:"#282522",gloves:true,gloveColor:"#f2eee2",mustache:true}},
-      {id:3,name:"Operário 3",x:455,speed:10,phase:3.1,job:"carry",appearance:{helmet:"#e1a83b",overalls:"#4b78a8",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}},
-      {id:4,name:"Operário 4",x:730,speed:0,phase:4.4,job:"dig",appearance:{helmet:"#4d9c83",overalls:"#e1a83b",boots:"#282522",gloves:false,gloveColor:"#e9b949",mustache:false}},
-      {id:5,name:"Operário 5",x:835,speed:0,phase:2.2,job:"build",appearance:{helmet:"#d65b48",overalls:"#557b4c",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}}
+      {id:1,name:"Operário 1",x:90,speed:17,phase:0,job:"walk",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}},
+      {id:2,name:"Operário 2",x:210,speed:0,phase:1.8,job:"hammer",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#f2eee2",mustache:true}},
+      {id:3,name:"Operário 3",x:455,speed:10,phase:3.1,job:"carry",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}},
+      {id:4,name:"Operário 4",x:730,speed:0,phase:4.4,job:"dig",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:false,gloveColor:"#e9b949",mustache:false}},
+      {id:5,name:"Operário 5",x:835,speed:0,phase:2.2,job:"build",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}}
     ];
   }
   setWorker(source) {
@@ -27,7 +31,7 @@ export class ConstructionSite {
     const id = Math.max(0, ...this.crew.map(w => w.id)) + 1;
     const jobs = ["walk", "hammer", "carry", "dig", "build"];
     const worker = {id, name:"Operário "+id, x:55+((id*113)%850), speed:id%2?10:0, phase:id*1.17, job:jobs[(id-1)%jobs.length], appearance:{...appearance,custom:true}};
-    this.crew.push(worker); this.draw(); return worker;
+    worker.tintedSprite=this.tintSprite(worker.appearance); this.crew.push(worker); this.draw(); return worker;
   }
   removeWorker(id) {
     const index = this.crew.findIndex(w => w.id === Number(id));
@@ -47,47 +51,43 @@ export class ConstructionSite {
   }
   drawCloud(x,y,s=1){const c=this.ctx;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle="#fff7df";c.beginPath();c.arc(0,8,18,0,Math.PI*2);c.arc(22,0,24,0,Math.PI*2);c.arc(48,9,17,0,Math.PI*2);c.fill();c.restore();}
   drawWorker(x,y,phase,job,index=0,appearance={}) {
-    const c=this.ctx,cycle=Math.sin(phase*7),action=Math.sin(phase*5);
-    const bob=job==="walk"||job==="carry"?Math.abs(cycle)*2:Math.abs(action)*1.2;
-    const lean=job==="walk"?Math.sin(phase*8)*.035:0;
-    c.save();c.translate(x,y-bob);c.rotate(lean);
+    const c=this.ctx;
     if(appearance.customImage) {
-      const source=appearance.customImage,scale=44/source.height,w=source.width*scale,h=source.height*scale;
-      c.drawImage(source,-w/2,-h,w,h);
-    } else {
-      const jacket=appearance.overalls || ["#e9b52c","#e56d36","#4d9c83","#d65b48","#e1a83b"][index%5];
-      c.strokeStyle="#292722";c.lineWidth=1.5;c.lineCap="round";c.lineJoin="round";
-      c.fillStyle=appearance.helmet || "#e9b949";c.beginPath();c.moveTo(-7,-37);c.quadraticCurveTo(-7,-44,0,-44);c.quadraticCurveTo(7,-44,7,-37);c.lineTo(9,-34);c.quadraticCurveTo(0,-32,-9,-34);c.closePath();c.fill();c.stroke();
-      c.fillStyle="#f1c49b";c.beginPath();c.ellipse(0,-30,5.8,6.2,0,0,Math.PI*2);c.fill();c.stroke();
-      c.fillStyle="#282522";c.fillRect(-2.5,-32,1.3,1.5);c.fillRect(1.5,-32,1.3,1.5);
-      c.strokeStyle="#292722";c.lineWidth=1.5;c.beginPath();c.moveTo(-2,-28);c.quadraticCurveTo(0,-26,2,-28);c.stroke();
-      c.fillStyle=jacket;c.fillRect(-6,-23,12,14);c.strokeRect(-6,-23,12,14);
-      c.fillStyle=jacket;c.fillRect(-5,-19,10,10);c.strokeRect(-5,-19,10,10);
-      c.beginPath();c.moveTo(-5,-22);c.lineTo(-3,-16);c.moveTo(5,-22);c.lineTo(3,-16);c.stroke();
-      c.fillStyle="#e8d7a8";c.fillRect(-2,-16,4,3);
-      if(appearance.mustache){c.fillStyle="#49352c";c.beginPath();c.ellipse(-2,-28,2.4,1.2,-.25,0,Math.PI*2);c.ellipse(2,-28,2.4,1.2,.25,0,Math.PI*2);c.fill();}
-      c.strokeStyle="#292722";c.lineWidth=1.5;c.beginPath();c.moveTo(-5,-21);c.lineTo(-10,-13);c.lineTo(-8,-10);c.moveTo(5,-21);c.lineTo(10,-13);c.lineTo(8,-10);c.stroke();
-      const leg=Math.sin(phase*8)*1.5;c.beginPath();c.moveTo(-3,-9);c.lineTo(-4+leg,-3);c.moveTo(3,-9);c.lineTo(4-leg,-3);c.stroke();
-      c.fillStyle=appearance.boots||"#594536";c.beginPath();c.roundRect(-8+leg,-4,6,3,1);c.roundRect(2-leg,-4,6,3,1);c.fill();c.stroke();
-      if(appearance.gloves){c.fillStyle=appearance.gloveColor||"#e9b949";c.beginPath();c.arc(-10,-10,2.3,0,Math.PI*2);c.arc(10,-10,2.3,0,Math.PI*2);c.fill();c.stroke();}
+      const source=appearance.customImage,scale=48/source.height,w=source.width*scale,h=source.height*scale;
+      c.drawImage(source,x-w/2,y-h,w,h); return;
     }
-    c.strokeStyle="#f1c49b";c.lineWidth=2.2;c.lineCap="round";
-    if(job==="hammer") {
-      const lift=Math.sin(phase*5)*5;c.beginPath();c.moveTo(5,-20);c.lineTo(10,-28-lift);c.stroke();
-      c.strokeStyle="#72533b";c.lineWidth=2.4;c.beginPath();c.moveTo(10,-28-lift);c.lineTo(15,-36-lift);c.stroke();
-      c.fillStyle="#85817a";c.fillRect(12,-38-lift,8,4);
-    } else if(job==="dig") {
-      const swing=Math.sin(phase*5)*5;c.beginPath();c.moveTo(5,-20);c.lineTo(10,-26+swing);c.stroke();
-      c.strokeStyle="#72533b";c.lineWidth=2.4;c.beginPath();c.moveTo(10,-26+swing);c.lineTo(18,-33+swing);c.stroke();
-      c.fillStyle="#85817a";c.fillRect(16,-35+swing,7,3);c.fillStyle="#b97843";c.beginPath();c.ellipse(14,0,7,2.5,0,0,Math.PI*2);c.fill();
-    } else if(job==="carry") {
-      c.beginPath();c.moveTo(-5,-19);c.lineTo(-9,-14);c.moveTo(5,-19);c.lineTo(9,-14);c.stroke();
-      c.fillStyle="#b97843";c.fillRect(-7,-24,14,7);c.strokeStyle="#76502e";c.lineWidth=.8;c.strokeRect(-7,-24,14,7);
-    } else if(job==="build") {
-      const raise=Math.max(0,Math.sin(phase*3))*4;c.beginPath();c.moveTo(-5,-19);c.lineTo(-9,-13);c.moveTo(5,-19);c.lineTo(9,-27-raise);c.stroke();
-      c.fillStyle="#b85e3b";c.fillRect(8,-31-raise,10,5);
+    if(this.spriteReady) {
+      const worker=this.crew[index],sprite=worker?.tintedSprite||this.spriteSheet,frame=this.spriteFrame(phase,job);
+      const sx=(frame%4)*64,sy=Math.floor(frame/4)*64,size=66;
+      c.drawImage(sprite,sx,sy,64,64,x-size/2,y-size,size,size);
+      if(appearance.mustache){c.fillStyle="#49352c";c.beginPath();c.ellipse(x-2,y-48,2.1,1.1,-.2,0,Math.PI*2);c.ellipse(x+2,y-48,2.1,1.1,.2,0,Math.PI*2);c.fill();}
+      return;
     }
-    c.restore();
+    const cycle=Math.sin(phase*7),jacket=appearance.overalls||"#e56d36";
+    c.save();c.translate(x,y-Math.abs(cycle)*1.5);c.fillStyle=appearance.helmet||"#e9b949";c.beginPath();c.arc(0,-37,8,Math.PI,0);c.fill();c.fillStyle="#f1c49b";c.beginPath();c.arc(0,-28,6,0,Math.PI*2);c.fill();c.fillStyle=jacket;c.fillRect(-6,-22,12,16);c.fillStyle=appearance.boots||"#594536";c.fillRect(-7,-5,6,4);c.fillRect(1,-5,6,4);c.restore();
+  }
+  spriteFrame(phase,job) {
+    const tick=Math.floor(phase*7)%4;
+    if(job==="walk"||job==="carry") return 4+tick;
+    if(job==="hammer"||job==="dig"||job==="build") return 8+tick;
+    return tick;
+  }
+  tintSprite(appearance) {
+    if(!this.spriteReady) return null;
+    const canvas=document.createElement("canvas");canvas.width=256;canvas.height=256;
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(this.spriteSheet,0,0,256,256);
+    const image=ctx.getImageData(0,0,256,256),data=image.data;
+    const rgbToHsl=(r,g,b)=>{r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=0,s=0,l=(max+min)/2;if(d){s=d/(1-Math.abs(2*l-1));switch(max){case r:h=((g-b)/d+(g<b?6:0))/6;break;case g:h=((b-r)/d+2)/6;break;default:h=((r-g)/d+4)/6;}}return[h*360,s,l];};
+    const hslToRgb=(h,s,l)=>{h=((h%360)+360)%360/360;const a=s*Math.min(l,1-l);const f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));};return[f(0),f(8),f(4)].map(v=>Math.round(v*255));};
+    const colors={helmet:appearance.helmet||"#e9b949",overalls:appearance.overalls||"#e56d36",boots:appearance.boots||"#594536"};
+    const hue=key=>{const v=colors[key];return rgbToHsl(parseInt(v.slice(1,3),16),parseInt(v.slice(3,5),16),parseInt(v.slice(5,7),16))[0];};
+    for(let y=0;y<256;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;if(data[i+3]<20)continue;const [h,s,l]=rgbToHsl(data[i],data[i+1],data[i+2]),localY=y%64;let key=null;
+      if(localY<28&&h>=25&&h<=65&&s>.25)key="helmet";
+      else if(localY>=28&&localY<53&&h>=12&&h<=42&&s>.28)key="overalls";
+      else if(localY>=51&&h>=5&&h<=38&&l<.55&&s>.2)key="boots";
+      if(key){const rgb=hslToRgb(hue(key),Math.max(.22,s),l);data[i]=rgb[0];data[i+1]=rgb[1];data[i+2]=rgb[2];}
+    }
+    ctx.putImageData(image,0,0);return canvas;
   }
   draw() {
     const c=this.ctx,w=this.canvas.width,h=this.canvas.height,t=this.t;
