@@ -2,7 +2,6 @@ export class ConstructionSite {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.worker = null;
     this.t = 0;
     this.running = false;
     this.frame = this.frame.bind(this);
@@ -15,7 +14,14 @@ export class ConstructionSite {
       {id:5,name:"Operário 5",x:835,speed:0,phase:2.2,job:"build",appearance:{helmet:"#d65b48",overalls:"#557b4c",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}}
     ];
   }
-  setWorker(source) { this.worker = source; }
+  setWorker(source) {
+    const target=this.crew[0];
+    if(!target)return false;
+    if(source)target.customImage=source;
+    else delete target.customImage;
+    this.draw();
+    return true;
+  }
   addWorker(appearance) {
     if (this.crew.length >= 20) return null;
     const id = Math.max(0, ...this.crew.map(w => w.id)) + 1;
@@ -42,16 +48,14 @@ export class ConstructionSite {
   drawCloud(x,y,s=1){const c=this.ctx;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle="#fff7df";c.beginPath();c.arc(0,8,18,0,Math.PI*2);c.arc(22,0,24,0,Math.PI*2);c.arc(48,9,17,0,Math.PI*2);c.fill();c.restore();}
   drawWorker(x,y,phase,job,index=0,appearance={}) {
     const c=this.ctx,cycle=Math.sin(phase*7),action=Math.sin(phase*5);
-    // Todos usam a mesma escala, silhueta e ciclo de animação.
     const bob=job==="walk"||job==="carry"?Math.abs(cycle)*2:Math.abs(action)*1.2;
     const lean=job==="walk"?Math.sin(phase*8)*.035:0;
     c.save();c.translate(x,y-bob);c.rotate(lean);
-    if(this.worker && !appearance.custom) {
-      const scale=44/this.worker.height,w=this.worker.width*scale,h=this.worker.height*scale;
-      c.drawImage(this.worker,-w/2,-h,w,h);
+    if(appearance.customImage) {
+      const source=appearance.customImage,scale=44/source.height,w=source.width*scale,h=source.height*scale;
+      c.drawImage(source,-w/2,-h,w,h);
     } else {
       const jacket=appearance.overalls || ["#e9b52c","#e56d36","#4d9c83","#d65b48","#e1a83b"][index%5];
-      // Personagem de demonstração com as mesmas proporções do molde imprimível.
       c.strokeStyle="#292722";c.lineWidth=1.5;c.lineCap="round";c.lineJoin="round";
       c.fillStyle=appearance.helmet || "#e9b949";c.beginPath();c.moveTo(-7,-37);c.quadraticCurveTo(-7,-44,0,-44);c.quadraticCurveTo(7,-44,7,-37);c.lineTo(9,-34);c.quadraticCurveTo(0,-32,-9,-34);c.closePath();c.fill();c.stroke();
       c.fillStyle="#f1c49b";c.beginPath();c.ellipse(0,-30,5.8,6.2,0,0,Math.PI*2);c.fill();c.stroke();
@@ -67,7 +71,6 @@ export class ConstructionSite {
       c.fillStyle=appearance.boots||"#594536";c.beginPath();c.roundRect(-8+leg,-4,6,3,1);c.roundRect(2-leg,-4,6,3,1);c.fill();c.stroke();
       if(appearance.gloves){c.fillStyle=appearance.gloveColor||"#e9b949";c.beginPath();c.arc(-10,-10,2.3,0,Math.PI*2);c.arc(10,-10,2.3,0,Math.PI*2);c.fill();c.stroke();}
     }
-    // Ferramentas e objetos são camadas da ação, independentes do desenho-base.
     c.strokeStyle="#f1c49b";c.lineWidth=2.2;c.lineCap="round";
     if(job==="hammer") {
       const lift=Math.sin(phase*5)*5;c.beginPath();c.moveTo(5,-20);c.lineTo(10,-28-lift);c.stroke();
@@ -87,7 +90,10 @@ export class ConstructionSite {
     c.restore();
   }
   draw() {
-    const c=this.ctx,w=this.canvas.width,h=this.canvas.height,t=this.t;c.clearRect(0,0,w,h);
+    const c=this.ctx,w=this.canvas.width,h=this.canvas.height,t=this.t;
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);
+    const scaleX=this.canvas.clientWidth?this.canvas.clientWidth/w:1,scaleY=this.canvas.clientHeight?this.canvas.clientHeight/h:1;
+    c.setTransform(scaleX,0,0,scaleY,0,0);
     const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#65c8ed");sky.addColorStop(1,"#d8f0d7");c.fillStyle=sky;c.fillRect(0,0,w,h);
     c.fillStyle="#fff0a6";c.beginPath();c.arc(825,92,42,0,Math.PI*2);c.fill();
     this.drawCloud(105+Math.sin(t*.12)*12,105,.9);this.drawCloud(430+Math.sin(t*.09)*18,145,.7);this.drawCloud(690+Math.sin(t*.1)*10,70,1.1);
@@ -101,7 +107,7 @@ export class ConstructionSite {
     c.strokeStyle="#72533b";c.lineWidth=6;c.strokeRect(580,245,165,115);c.strokeStyle="#e8b52d";c.lineWidth=7;c.beginPath();c.moveTo(660,245);c.lineTo(660,165);c.lineTo(820,165);c.stroke();c.lineWidth=3;c.beginPath();c.moveTo(805,165);c.lineTo(805,225);c.stroke();c.fillStyle="#e8b52d";c.fillRect(795,220,20,12);
     c.strokeStyle="#b27a43";c.lineWidth=5;c.beginPath();c.moveTo(770,this.groundY(770));c.lineTo(795,this.groundY(795)-75);c.moveTo(790,this.groundY(790));c.lineTo(815,this.groundY(815)-75);c.stroke();
     for(let i=1;i<5;i++){const x=775+i*4.5,y=this.groundY(x)-i*15;c.beginPath();c.moveTo(x,y);c.lineTo(x+20,y-2);c.stroke();}
-    this.crew.forEach((worker,i)=>{const x=worker.speed?35+((worker.x-35+t*worker.speed)%890):worker.x;this.drawWorker(x,this.groundY(x),t+worker.phase,worker.job,i,worker.appearance);});
+    this.crew.forEach((worker,i)=>{const x=worker.speed?35+((worker.x-35+t*worker.speed)%890):worker.x;this.drawWorker(x,this.groundY(x),t+worker.phase,worker.job,i,{...worker.appearance,customImage:worker.customImage});});
     c.fillStyle="#f8e6a5";c.fillRect(22,22,190,43);c.strokeStyle="#57432e";c.lineWidth=3;c.strokeRect(22,22,190,43);c.fillStyle="#3b342b";c.font="bold 17px system-ui";c.fillText("ESTALEIRO  •  NÍVEL 1",33,49);
     c.fillStyle="#fff7df";c.font="bold 13px system-ui";c.fillText("A EQUIPA ESTÁ EM AÇÃO!",650,510);
   }

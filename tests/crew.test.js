@@ -16,6 +16,19 @@ test("adiciona um operário com equipamento personalizado",()=>{
   assert.equal(worker.appearance.mustache,true);
   assert.equal(worker.appearance.custom,true);
 });
+test("o desenho carregado fica associado apenas ao primeiro operário",()=>{
+  const site=makeSite(),drawing={width:120,height:240};
+  assert.equal(site.setWorker(drawing),true);
+  assert.equal(site.crew[0].customImage,drawing);
+  assert.equal(site.crew.slice(1).every(w=>!w.customImage),true);
+});
+test("remover o desenho personalizado repõe apenas o operário alvo",()=>{
+  const site=makeSite(),drawing={width:120,height:240};
+  site.setWorker(drawing);
+  site.setWorker(null);
+  assert.equal(site.crew[0].customImage,undefined);
+  assert.equal(site.crew.slice(1).every(w=>!w.customImage),true);
+});
 test("não permite ultrapassar 20 operários",()=>{
   const site=makeSite();
   while(site.crew.length<20) site.addWorker({});
