@@ -6,7 +6,7 @@ export class ConstructionSite {
     if (typeof Image !== "undefined") {
       this.spriteSheet = new Image();
       this.spriteSheet.onload = () => { this.spriteReady = true; this.crew.forEach(w => { if(w.appearance?.custom) w.tintedSprite=this.tintSprite(w.appearance); }); this.draw(); };
-      this.spriteSheet.src = new URL('../../assets/worker-sprites.webp', import.meta.url).href;
+      this.spriteSheet.src = new URL('../../assets/worker-front.webp', import.meta.url).href;
     }
     this.t = 0;
     this.running = false;
@@ -54,7 +54,7 @@ export class ConstructionSite {
       c.drawImage(source,-w/2,-h,w,h);
     } else if(this.spriteReady) {
       const sprite=appearance.tintedSprite||this.spriteSheet,frame=this.spriteFrame(phase,job);
-      c.drawImage(sprite,(frame%4)*64,Math.floor(frame/4)*64,64,64,-33,-66,66,66);
+      c.drawImage(sprite,frame*64,0,64,64,-33,-66,66,66);
       if(appearance.mustache){c.fillStyle="#49352c";c.beginPath();c.ellipse(-2,-48,2.1,1.1,-.2,0,Math.PI*2);c.ellipse(2,-48,2.1,1.1,.2,0,Math.PI*2);c.fill();}
     } else {
       c.fillStyle=appearance.helmet||"#e9b949";c.beginPath();c.arc(0,-37,8,Math.PI,0);c.fill();
@@ -82,20 +82,18 @@ export class ConstructionSite {
   }
   spriteFrame(phase,job) {
     const tick=Math.floor(phase*7)%4;
-    if(job==="walk"||job==="carry") return 4+tick;
-    if(job==="hammer"||job==="dig"||job==="build") return 8+tick;
     return tick;
   }
   tintSprite(appearance) {
     if(!this.spriteReady) return null;
-    const canvas=document.createElement("canvas");canvas.width=256;canvas.height=256;
-    const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(this.spriteSheet,0,0,256,256);
-    const image=ctx.getImageData(0,0,256,256),data=image.data;
+    const canvas=document.createElement("canvas");canvas.width=256;canvas.height=64;
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(this.spriteSheet,0,0,256,64);
+    const image=ctx.getImageData(0,0,256,64),data=image.data;
     const toHsl=(r,g,b)=>{r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=0,s=0,l=(max+min)/2;if(d){s=d/(1-Math.abs(2*l-1));switch(max){case r:h=((g-b)/d+(g<b?6:0))/6;break;case g:h=((b-r)/d+2)/6;break;default:h=((r-g)/d+4)/6;}}return[h*360,s,l];};
     const toRgb=(h,s,l)=>{h=((h%360)+360)%360/360;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));};return[f(0),f(8),f(4)].map(v=>Math.round(v*255));};
     const colors={helmet:appearance.helmet||"#e9b949",overalls:appearance.overalls||"#e56d36",boots:appearance.boots||"#594536"};
     const hue=key=>{const v=colors[key];return toHsl(parseInt(v.slice(1,3),16),parseInt(v.slice(3,5),16),parseInt(v.slice(5,7),16))[0];};
-    for(let y=0;y<256;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;if(data[i+3]<20)continue;const [h,s,l]=toHsl(data[i],data[i+1],data[i+2]),localY=y%64;let key=null;
+    for(let y=0;y<64;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;if(data[i+3]<20)continue;const [h,s,l]=toHsl(data[i],data[i+1],data[i+2]),localY=y;let key=null;
       if(localY<28&&h>=25&&h<=65&&s>.25)key="helmet";
       else if(localY>=28&&localY<53&&h>=12&&h<=42&&s>.28)key="overalls";
       else if(localY>=51&&h>=5&&h<=38&&l<.55&&s>.2)key="boots";
