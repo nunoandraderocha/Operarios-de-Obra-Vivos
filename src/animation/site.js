@@ -3,9 +3,11 @@ export class ConstructionSite {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.spriteReady = false;
-    this.spriteSheet = new Image();
-    this.spriteSheet.onload = () => { this.spriteReady = true; this.crew.forEach(w => { if(w.appearance?.custom) w.tintedSprite=this.tintSprite(w.appearance); }); this.draw(); };
-    this.spriteSheet.src = new URL('../../assets/worker-sprites.webp', import.meta.url).href;
+    if (typeof Image !== "undefined") {
+      this.spriteSheet = new Image();
+      this.spriteSheet.onload = () => { this.spriteReady = true; this.crew.forEach(w => { if(w.appearance?.custom) w.tintedSprite=this.tintSprite(w.appearance); }); this.draw(); };
+      this.spriteSheet.src = new URL('../../assets/worker-sprites.webp', import.meta.url).href;
+    }
     this.t = 0;
     this.running = false;
     this.frame = this.frame.bind(this);
