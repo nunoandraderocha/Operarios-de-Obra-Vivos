@@ -2,7 +2,10 @@ export class ConstructionSite {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.spriteReady = false;\n    this.workerTemplates = {};\n    const templateNames = ["pintor","carrinho","cimento","geral","empilhador","pá"];\n    templateNames.forEach(name => { const img = new Image(); img.onload = () => this.draw(); img.src = new URL(`../../assets/operarios/${name}.svg`, import.meta.url).href; this.workerTemplates[name] = img; });
+    this.spriteReady = false;
+    this.workerTemplates = {};
+    const templateNames = ["pintor","carrinho","cimento","geral","empilhador","pá"];
+    templateNames.forEach(name => { const img = new Image(); img.onload = () => this.draw(); img.src = new URL(`../../assets/operarios/${name}.svg`, import.meta.url).href; this.workerTemplates[name] = img; });
     if (typeof Image !== "undefined") {
       this.spriteSheet = new Image();
       this.spriteSheet.onload = () => { this.spriteReady = true; this.crew.forEach(w => { if(w.appearance?.custom) w.tintedSprite=this.tintSprite(w.appearance); }); this.draw(); };
