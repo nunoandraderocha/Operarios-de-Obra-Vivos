@@ -1,13 +1,71 @@
 <!doctype html>
-<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9b949"><title>Operários de Obra Vivos</title><link rel="stylesheet" href="styles/main.css"></head>
-<body><header><p class="eyebrow">UM ESTALEIRO CHEIO DE VIDA</p><h1>Operários de Obra Vivos</h1><p>Desenha, pinta e vê o teu operário ganhar vida na obra!</p></header>
-<main><section class="panel"><h2>1. Cria o teu operário</h2><p>Descarrega o molde, pinta-o e carrega aqui a imagem.</p><div class="actions"><a class="button secondary" href="assets/template-operario.svg" download="molde-operario.svg">Descarregar molde</a><label class="button secondary file-label">Escolher desenho<input id="imageInput" type="file" accept="image/*"></label></div><div class="preview-wrap"><img id="preview" alt="Pré-visualização do desenho carregado" hidden><p id="emptyPreview">Ainda não escolheste um desenho.</p></div><button id="animateBtn" disabled>Dar vida ao operário</button><p id="status" role="status" aria-live="polite">Carrega um desenho para começar.</p></section>
-<section class="panel customizer"><h2>2. Personaliza e gere a equipa</h2><p>Escolhe o equipamento do próximo operário e adiciona-o à obra. Também podes retirar elementos da equipa.</p>
-<div class="custom-grid">
-<label>Capacete<select id="helmetColor"><option value="#e9b949">Amarelo</option><option value="#e56d36">Laranja</option><option value="#d65b48">Vermelho</option><option value="#4d9c83">Verde</option><option value="#4b78a8">Azul</option><option value="#f2eee2">Branco</option></select></label>
-<label>Jardineiras<select id="overallsColor"><option value="#e56d36">Laranja</option><option value="#4d9c83">Verde</option><option value="#4b78a8">Azul</option><option value="#d65b48">Vermelho</option><option value="#e1a83b">Amarelo</option><option value="#594536">Castanho</option></select></label>
-<label>Botas<select id="bootsColor"><option value="#594536">Castanhas</option><option value="#282522">Pretas</option><option value="#b85e3b">Cor de tijolo</option><option value="#e9b949">Amarelas</option></select></label>
-<label>Luvas<select id="gloveColor"><option value="#e9b949">Amarelas</option><option value="#f2eee2">Brancas</option><option value="#d65b48">Vermelhas</option><option value="#4b78a8">Azuis</option><option value="#282522">Pretas</option></select></label></div>
-<div class="checks"><label><input id="mustache" type="checkbox"> Bigode</label><label><input id="gloves" type="checkbox" checked> Usar luvas</label></div>
-<button id="addWorkerBtn">＋ Adicionar operário</button><div class="remove-row"><label for="removeWorkerSelect">Operário a retirar<select id="removeWorkerSelect"></select></label><button id="removeWorkerBtn" class="secondary">Eliminar operário</button></div><p id="crewStatus" role="status" aria-live="polite">5 operários no estaleiro.</p></section>
-<section class="site-panel"><div class="site-heading"><div><h2>2. O estaleiro</h2><p>O teu operário vai trabalhar!</p></div><button id="sampleBtn" class="secondary">Ver exemplo</button></div><canvas id="site" width="960" height="540" aria-label="Animação de um estaleiro de construção"></canvas><div class="legend"><span>🚜 Escavadora</span><span>🏗️ Grua</span><span>🧱 Alvenaria</span><span>🏠 Telhado</span></div></section></main><footer>Feito para pequenos construtores e grandes imaginações.</footer><script type="module" src="src/app.js"></script></body></html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9b949">
+  <title>Operários de Obra Vivos</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Operários de Obra Vivos — início">
+      <span class="brand-mark">🏗️</span>
+      <span><strong>OBRA VIVA</strong><small>O teu estaleiro</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Menu principal">
+      <button class="nav-link active" data-view="site" type="button">Estaleiro</button>
+      <button class="nav-link" data-panel="workerPanel" type="button">＋ Operário</button>
+      <button class="nav-link" data-panel="crewPanel" type="button">Equipa</button>
+    </nav>
+    <div class="top-status"><span class="status-dot"></span><span id="topCrewCount">1 trabalhador</span></div>
+  </header>
+
+  <main class="work-area">
+    <section class="site-panel" aria-label="Estaleiro de construção">
+      <div class="site-overlay">
+        <div class="site-title"><span class="level-tag">NÍVEL 1</span><strong>O primeiro dia de obra</strong><small>O estaleiro começa a ganhar vida.</small></div>
+        <button id="sampleBtn" class="scene-button" type="button" title="Repor o cenário de demonstração">↺ Repor cenário</button>
+      </div>
+      <canvas id="site" width="960" height="540" aria-label="Estaleiro ilustrado com um trabalhador em atividade"></canvas>
+      <div class="scene-hint"><span class="hint-icon">👷</span><span>Um trabalhador pronto para começar. Constrói a tua equipa!</span></div>
+    </section>
+  </main>
+
+  <section class="drawer" id="workerPanel" aria-label="Criar e personalizar operário" hidden>
+    <div class="drawer-head"><div><span class="drawer-kicker">PERSONALIZAÇÃO</span><h2>O teu operário</h2></div><button class="close-drawer" type="button" aria-label="Fechar">×</button></div>
+    <p>Descarrega o molde, pinta-o e carrega o desenho para o ver na obra.</p>
+    <div class="actions"><a class="button secondary" href="assets/template-operario.svg" download="molde-operario.svg">Descarregar molde</a><label class="button secondary file-label">Escolher desenho<input id="imageInput" type="file" accept="image/*"></label></div>
+    <div class="preview-wrap"><img id="preview" alt="Pré-visualização do desenho carregado" hidden><p id="emptyPreview">Ainda não escolheste um desenho.</p></div>
+    <button id="animateBtn" disabled type="button">Dar vida ao operário</button>
+    <p id="status" role="status" aria-live="polite">Carrega um desenho para começar.</p>
+    <div class="drawer-divider"></div>
+    <h3>Equipamento</h3>
+    <div class="custom-grid">
+      <label>Capacete<select id="helmetColor"><option value="#e9b949">Amarelo</option><option value="#e56d36">Laranja</option><option value="#d65b48">Vermelho</option><option value="#4d9c83">Verde</option><option value="#4b78a8">Azul</option><option value="#f2eee2">Branco</option></select></label>
+      <label>Jardineiras<select id="overallsColor"><option value="#e56d36">Laranja</option><option value="#4d9c83">Verde</option><option value="#4b78a8">Azul</option><option value="#d65b48">Vermelho</option><option value="#e1a83b">Amarelo</option><option value="#594536">Castanho</option></select></label>
+      <label>Botas<select id="bootsColor"><option value="#594536">Castanhas</option><option value="#282522">Pretas</option><option value="#b85e3b">Cor de tijolo</option><option value="#e9b949">Amarelas</option></select></label>
+      <label>Luvas<select id="gloveColor"><option value="#e9b949">Amarelas</option><option value="#f2eee2">Brancas</option><option value="#d65b48">Vermelhas</option><option value="#4b78a8">Azuis</option><option value="#282522">Pretas</option></select></label>
+    </div>
+    <div class="checks"><label><input id="mustache" type="checkbox"> Bigode</label><label><input id="gloves" type="checkbox" checked> Usar luvas</label></div>
+    <button id="applyEquipmentBtn" class="secondary" type="button">Aplicar ao operário</button>
+  </section>
+
+  <section class="drawer" id="crewPanel" aria-label="Gestão da equipa" hidden>
+    <div class="drawer-head"><div><span class="drawer-kicker">GESTÃO DO ESTALEIRO</span><h2>A equipa</h2></div><button class="close-drawer" type="button" aria-label="Fechar">×</button></div>
+    <p>O estaleiro começa com um trabalhador. Vai acrescentando pessoas à medida que a obra cresce.</p>
+    <div class="custom-grid">
+      <label>Capacete<select id="helmetColorCrew"><option value="#e9b949">Amarelo</option><option value="#e56d36">Laranja</option><option value="#d65b48">Vermelho</option><option value="#4d9c83">Verde</option><option value="#4b78a8">Azul</option></select></label>
+      <label>Jardineiras<select id="overallsColorCrew"><option value="#e56d36">Laranja</option><option value="#4d9c83">Verde</option><option value="#4b78a8">Azul</option><option value="#d65b48">Vermelho</option></select></label>
+      <label>Botas<select id="bootsColorCrew"><option value="#594536">Castanhas</option><option value="#282522">Pretas</option><option value="#e9b949">Amarelas</option></select></label>
+      <label>Luvas<select id="gloveColorCrew"><option value="#e9b949">Amarelas</option><option value="#f2eee2">Brancas</option><option value="#4b78a8">Azuis</option></select></label>
+    </div>
+    <div class="checks"><label><input id="mustacheCrew" type="checkbox"> Bigode</label><label><input id="glovesCrew" type="checkbox" checked> Usar luvas</label></div>
+    <button id="addWorkerBtn" type="button">＋ Adicionar operário</button>
+    <div class="remove-row"><label for="removeWorkerSelect">Operário a retirar<select id="removeWorkerSelect"></select></label><button id="removeWorkerBtn" class="secondary" type="button">Retirar</button></div>
+    <p id="crewStatus" role="status" aria-live="polite">1 trabalhador no estaleiro.</p>
+  </section>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
