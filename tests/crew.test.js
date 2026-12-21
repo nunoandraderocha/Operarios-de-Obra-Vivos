@@ -9,8 +9,8 @@ function makeSite(){
 test("adiciona um operário com equipamento personalizado",()=>{
   const site=makeSite();
   const worker=site.addWorker({helmet:"#4b78a8",overalls:"#e56d36",boots:"#282522",gloveColor:"#f2eee2",gloves:true,mustache:true});
-  assert.equal(site.crew.length,6);
-  assert.equal(worker.name,"Operário 6");
+  assert.equal(site.crew.length,2);
+  assert.equal(worker.name,"Operário 2");
   assert.equal(worker.appearance.helmet,"#4b78a8");
   assert.equal(worker.appearance.overalls,"#e56d36");
   assert.equal(worker.appearance.mustache,true);
@@ -24,6 +24,7 @@ test("não permite ultrapassar 20 operários",()=>{
 });
 test("elimina apenas o operário selecionado e mantém pelo menos um",()=>{
   const site=makeSite();
+  for(let i=0;i<4;i++) site.addWorker({});
   assert.equal(site.removeWorker(3),true);
   assert.equal(site.crew.some(w=>w.id===3),false);
   assert.equal(site.crew.length,4);
@@ -31,7 +32,6 @@ test("elimina apenas o operário selecionado e mantém pelo menos um",()=>{
   assert.equal(site.crew.length,1);
   assert.equal(site.removeWorker(site.crew[0].id),false);
 });
-
 test("o desenho personalizado afeta apenas o primeiro operário",()=>{
   const site=makeSite(),drawing={width:100,height:200};
   assert.equal(site.setWorker(drawing),true);
@@ -41,7 +41,12 @@ test("o desenho personalizado afeta apenas o primeiro operário",()=>{
   assert.equal(site.crew[0].customImage,undefined);
   assert.equal(site.crew.slice(1).every(w=>!w.customImage),true);
 });
-test("os operários iniciais usam capacete amarelo e colete laranja",()=>{
+test("o estaleiro inicia com um operário e equipamento de segurança",()=>{
   const site=makeSite();
-  assert.equal(site.crew.every(w=>w.appearance.helmet==="#e9b949"&&w.appearance.overalls==="#e56d36"),true);
+  assert.equal(site.crew.length,1);
+  assert.equal(site.crew[0].appearance.helmet,"#e9b949");
+  assert.equal(site.crew[0].appearance.overalls,"#e56d36");
+});
+test("a inicialização funciona fora do browser sem a API Image",()=>{
+  assert.doesNotThrow(()=>makeSite());
 });
