@@ -2,7 +2,7 @@ export class ConstructionSite {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.spriteReady = false;
+    this.spriteReady = false;\n    this.workerTemplates = {};\n    const templateNames = ["pintor","carrinho","cimento","geral","empilhador","pá"];\n    templateNames.forEach(name => { const img = new Image(); img.onload = () => this.draw(); img.src = new URL(`../../assets/operarios/${name}.svg`, import.meta.url).href; this.workerTemplates[name] = img; });
     if (typeof Image !== "undefined") {
       this.spriteSheet = new Image();
       this.spriteSheet.onload = () => { this.spriteReady = true; this.crew.forEach(w => { if(w.appearance?.custom) w.tintedSprite=this.tintSprite(w.appearance); }); this.draw(); };
@@ -13,14 +13,16 @@ export class ConstructionSite {
     this.frame = this.frame.bind(this);
     this.terrain = [[0,390],[75,365],[145,378],[220,345],[300,365],[380,330],[470,355],[555,340],[640,370],[720,345],[810,370],[900,350],[960,365]];
     this.crew = [
-      {id:1,name:"Operário 1",x:450,speed:9,phase:0,job:"walk",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}}
+      {id:1,name:"Operário 1",x:450,speed:9,phase:0,job:"walk",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false,template:"pintor"}}
     ];  }
   setWorker(source) { const target=this.crew[0]; if(!target)return false; if(source)target.customImage=source; else delete target.customImage; this.draw(); return true; }
   addWorker(appearance) {
     if (this.crew.length >= 20) return null;
     const id = Math.max(0, ...this.crew.map(w => w.id)) + 1;
     const jobs = ["walk", "hammer", "carry", "dig", "build"];
-    const worker = {id, name:"Operário "+id, x:55+((id*113)%850), speed:id%2?10:0, phase:id*1.17, job:jobs[(id-1)%jobs.length], appearance:{...appearance,custom:true}};
+    const job = jobs[(id-1)%jobs.length];
+    const template = ["carrinho","cimento","geral","empilhador","pá"][(id-2)%5];
+    const worker = {id, name:"Operário "+id, x:55+((id*113)%850), speed:id%2?10:0, phase:id*1.17, job, appearance:{...appearance,custom:true,template}};
     worker.tintedSprite=this.tintSprite(worker.appearance); this.crew.push(worker); this.draw(); return worker;
   }
   removeWorker(id) {
