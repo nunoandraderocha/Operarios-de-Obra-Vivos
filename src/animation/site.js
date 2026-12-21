@@ -22,9 +22,10 @@ export class ConstructionSite {
   addWorker(appearance) {
     if (this.crew.length >= 20) return null;
     const id = Math.max(0, ...this.crew.map(w => w.id)) + 1;
-    const jobs = ["walk", "hammer", "carry", "dig", "build"];
-    const job = jobs[(id-1)%jobs.length];
-    const template = ["carrinho","cimento","geral","empilhador","pá"][(id-2)%5];
+    const roles = [{job:"carry",template:"carrinho"},{job:"build",template:"cimento"},{job:"hammer",template:"geral"},{job:"walk",template:"empilhador"},{job:"dig",template:"pá"}];
+    const role = roles[(id-2)%roles.length];
+    const job = role.job;
+    const template = role.template;
     const worker = {id, name:"Operário "+id, x:55+((id*113)%850), speed:id%2?10:0, phase:id*1.17, job, appearance:{...appearance,custom:true,template}};
     worker.tintedSprite=this.tintSprite(worker.appearance); this.crew.push(worker); this.draw(); return worker;
   }
