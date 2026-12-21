@@ -4,11 +4,22 @@ export class ConstructionSite {
     this.ctx = canvas.getContext("2d");
     this.spriteReady = false;
     this.workerTemplates = {};
-    const templateNames = ["pintor","carrinho","cimento","geral","empilhador","pá"];
-    templateNames.forEach(name => { const img = new Image(); img.onload = () => this.draw(); img.src = new URL(`../../assets/operarios/${name}.svg`, import.meta.url).href; this.workerTemplates[name] = img; });
     if (typeof Image !== "undefined") {
+      const templateNames = ["pintor","carrinho","cimento","geral","empilhador","pá"];
+      templateNames.forEach(name => {
+        const img = new Image();
+        img.onload = () => this.draw();
+        img.src = new URL(`../../assets/operarios/${name}.svg`, import.meta.url).href;
+        this.workerTemplates[name] = img;
+      });
       this.spriteSheet = new Image();
-      this.spriteSheet.onload = () => { this.spriteReady = true; this.crew.forEach(w => { if(w.appearance?.custom) w.tintedSprite=this.tintSprite(w.appearance); }); this.draw(); };
+      this.spriteSheet.onload = () => {
+        this.spriteReady = true;
+        this.crew.forEach(w => {
+          if (w.appearance?.custom) w.tintedSprite = this.tintSprite(w.appearance);
+        });
+        this.draw();
+      };
       this.spriteSheet.src = new URL('../../assets/worker-front.webp', import.meta.url).href;
     }
     this.t = 0;
@@ -17,7 +28,8 @@ export class ConstructionSite {
     this.terrain = [[0,390],[75,365],[145,378],[220,345],[300,365],[380,330],[470,355],[555,340],[640,370],[720,345],[810,370],[900,350],[960,365]];
     this.crew = [
       {id:1,name:"Operário 1",x:450,speed:9,phase:0,job:"walk",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false,template:"pintor"}}
-    ];  }
+    ];
+  }
   setWorker(source) { const target=this.crew[0]; if(!target)return false; if(source)target.customImage=source; else delete target.customImage; this.draw(); return true; }
   addWorker(appearance) {
     if (this.crew.length >= 20) return null;
@@ -63,7 +75,6 @@ export class ConstructionSite {
       c.fillStyle=appearance.overalls||"#e56d36";c.fillRect(-6,-22,12,16);
       c.fillStyle=appearance.boots||"#594536";c.fillRect(-7,-5,6,4);c.fillRect(1,-5,6,4);
     }
-    // Ferramentas e objetos são camadas da ação, independentes do sprite.
     c.strokeStyle="#f1c49b";c.lineWidth=2.2;c.lineCap="round";
     if(job==="hammer") {
       const lift=Math.sin(phase*5)*5;c.beginPath();c.moveTo(5,-20);c.lineTo(10,-28-lift);c.stroke();
@@ -81,10 +92,7 @@ export class ConstructionSite {
     }
     c.restore();
   }
-  spriteFrame(phase,job) {
-    const tick=Math.floor(phase*7)%4;
-    return tick;
-  }
+  spriteFrame(phase,job) { return Math.floor(phase*7)%4; }
   tintSprite(appearance) {
     if(!this.spriteReady) return null;
     const canvas=document.createElement("canvas");canvas.width=256;canvas.height=64;
@@ -94,10 +102,10 @@ export class ConstructionSite {
     const toRgb=(h,s,l)=>{h=((h%360)+360)%360/360;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));};return[f(0),f(8),f(4)].map(v=>Math.round(v*255));};
     const colors={helmet:appearance.helmet||"#e9b949",overalls:appearance.overalls||"#e56d36",boots:appearance.boots||"#594536"};
     const hue=key=>{const v=colors[key];return toHsl(parseInt(v.slice(1,3),16),parseInt(v.slice(3,5),16),parseInt(v.slice(5,7),16))[0];};
-    for(let y=0;y<64;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;if(data[i+3]<20)continue;const [h,s,l]=toHsl(data[i],data[i+1],data[i+2]),localY=y;let key=null;
-      if(localY<28&&h>=25&&h<=65&&s>.25)key="helmet";
-      else if(localY>=28&&localY<53&&h>=12&&h<=42&&s>.28)key="overalls";
-      else if(localY>=51&&h>=5&&h<=38&&l<.55&&s>.2)key="boots";
+    for(let y=0;y<64;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;if(data[i+3]<20)continue;const [h,s,l]=toHsl(data[i],data[i+1],data[i+2]);let key=null;
+      if(y<28&&h>=25&&h<=65&&s>.25)key="helmet";
+      else if(y>=28&&y<53&&h>=12&&h<=42&&s>.28)key="overalls";
+      else if(y>=51&&h>=5&&h<=38&&l<.55&&s>.2)key="boots";
       if(key){const rgb=toRgb(hue(key),Math.max(.22,s),l);data[i]=rgb[0];data[i+1]=rgb[1];data[i+2]=rgb[2];}
     }
     ctx.putImageData(image,0,0);return canvas;
