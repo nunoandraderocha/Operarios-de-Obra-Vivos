@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="270" viewBox="0 0 220 270">
+<g stroke="#292722" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<!-- worker body -->
+<path fill="#e9b949" d="M75 48Q78 15 110 15t35 33z"/><path fill="#e9b949" d="M65 47q45-13 90 0l5 11q-50 13-100 0z"/>
+<path fill="#f1c49b" d="M82 67q28-12 56 0l-2 48q-26 20-52 0z"/>
+<path fill="none" d="M96 91v2m28-2v2m-26 13q12 10 24 0"/>
+<path fill="#e56d36" d="M78 126q32-17 64 0l12 69H66z"/>
+<path fill="none" d="M88 132v42h44v-42m-22 0v63"/>
+<path fill="#f1c49b" d="M74 139l-22 28-4 23q0 11 10 11t12-10l20-28m56-24 18 27 3 23q0 11-10 11t-12-10l-18-27"/>
+<path fill="#594536" d="M82 193h25l-2 38-18 10-17-2q-7-7 1-13l9-8zm32 0h24l7 25 12 10q8 8 0 13h-35l-8-11z"/>
+<path fill="#f1c49b" d="M142 145l18-32 8-18 8 4-5 22-18 36z"/><path fill="#e9b949" d="M170 95l4-22 15 3-3 23z"/><path fill="#fffdf7" d="M173 73l2-19 18 2-2 20z"/><path fill="#b85e3b" d="M150 177h48v7h-48z"/>
+<path fill="#f1c49b" d="M80 135l-17 30 9 7 24-27m31-10 20 25-8 8-25-24"/>
+</g></svg>
