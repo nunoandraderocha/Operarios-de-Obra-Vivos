@@ -96,6 +96,31 @@ export class ConstructionSite {
     }
     ctx.putImageData(image,0,0);return canvas;
   }
+  drawExcavator(x,y) {
+    const c=this.ctx;c.save();c.translate(x,y);c.lineJoin="round";c.lineCap="round";
+    c.fillStyle="#292722";c.strokeStyle="#292722";c.lineWidth=4;
+    c.beginPath();c.roundRect(-58,-12,112,22,10);c.fill();
+    c.fillStyle="#77766e";c.beginPath();c.arc(-30,-1,8,0,Math.PI*2);c.arc(25,-1,8,0,Math.PI*2);c.fill();
+    c.fillStyle="#e9b949";c.strokeStyle="#292722";c.lineWidth=4;
+    c.beginPath();c.moveTo(-44,-16);c.lineTo(-34,-52);c.lineTo(22,-52);c.lineTo(43,-16);c.closePath();c.fill();c.stroke();
+    c.fillStyle="#bfe7ee";c.beginPath();c.moveTo(-24,-47);c.lineTo(9,-47);c.lineTo(23,-22);c.lineTo(-30,-22);c.closePath();c.fill();c.stroke();
+    c.strokeStyle="#292722";c.lineWidth=10;c.beginPath();c.moveTo(20,-48);c.lineTo(48,-79);c.lineTo(83,-71);c.stroke();
+    c.strokeStyle="#e9b949";c.lineWidth=7;c.beginPath();c.moveTo(48,-79);c.lineTo(83,-71);c.stroke();
+    c.strokeStyle="#292722";c.lineWidth=4;c.beginPath();c.moveTo(83,-71);c.lineTo(99,-42);c.lineTo(83,-34);c.lineTo(72,-48);c.stroke();
+    c.fillStyle="#e9b949";c.beginPath();c.moveTo(75,-48);c.lineTo(105,-43);c.lineTo(96,-28);c.lineTo(77,-32);c.closePath();c.fill();c.stroke();
+    c.restore();
+  }
+  drawDumpTruck(x,y) {
+    const c=this.ctx;c.save();c.translate(x,y);c.lineJoin="round";
+    c.fillStyle="#292722";c.beginPath();c.roundRect(-55,-13,112,22,8);c.fill();
+    c.fillStyle="#77766e";c.beginPath();c.arc(-30,-1,9,0,Math.PI*2);c.arc(31,-1,9,0,Math.PI*2);c.fill();
+    c.fillStyle="#e9b949";c.strokeStyle="#292722";c.lineWidth=4;
+    c.beginPath();c.moveTo(-45,-20);c.lineTo(-42,-49);c.lineTo(-9,-49);c.lineTo(2,-20);c.closePath();c.fill();c.stroke();
+    c.fillStyle="#bfe7ee";c.beginPath();c.moveTo(-36,-44);c.lineTo(-14,-44);c.lineTo(-7,-25);c.lineTo(-37,-25);c.closePath();c.fill();c.stroke();
+    c.fillStyle="#d65b48";c.beginPath();c.moveTo(2,-20);c.lineTo(10,-66);c.lineTo(66,-66);c.lineTo(57,-20);c.closePath();c.fill();c.stroke();
+    c.strokeStyle="#292722";c.lineWidth=3;c.beginPath();c.moveTo(10,-62);c.lineTo(62,-62);c.stroke();
+    c.restore();
+  }
   draw() {
     const c=this.ctx,w=this.canvas.width,h=this.canvas.height,t=this.t;c.clearRect(0,0,w,h);
     const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#65c8ed");sky.addColorStop(1,"#d8f0d7");c.fillStyle=sky;c.fillRect(0,0,w,h);
@@ -106,6 +131,8 @@ export class ConstructionSite {
     this.pathTerrain();c.fillStyle="#9a6038";c.fill();this.pathTerrain();c.save();c.clip();c.fillStyle="#b97843";
     for(let y=395;y<560;y+=28)for(let x=0;x<1000;x+=44)c.fillRect(x+((y/28)%2)*18,y,31,16);c.restore();
     c.beginPath();c.moveTo(this.terrain[0][0],this.terrain[0][1]);for(const p of this.terrain.slice(1))c.lineTo(p[0],p[1]);c.strokeStyle="#5d9d43";c.lineWidth=13;c.lineJoin="round";c.stroke();c.strokeStyle="#b4d86c";c.lineWidth=4;c.stroke();
+    this.drawExcavator(185,this.groundY(185));
+    this.drawDumpTruck(390,this.groundY(390));
     c.fillStyle="#d7a45c";c.fillRect(585,250,155,105);c.fillStyle="#b85e3b";
     for(let r=0;r<3;r++)for(let col=0;col<5;col++)c.fillRect(590+col*30+(r%2)*8,310-r*25,25,18);
     c.strokeStyle="#72533b";c.lineWidth=6;c.strokeRect(580,245,165,115);c.strokeStyle="#e8b52d";c.lineWidth=7;c.beginPath();c.moveTo(660,245);c.lineTo(660,165);c.lineTo(820,165);c.stroke();c.lineWidth=3;c.beginPath();c.moveTo(805,165);c.lineTo(805,225);c.stroke();c.fillStyle="#e8b52d";c.fillRect(795,220,20,12);
