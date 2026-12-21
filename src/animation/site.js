@@ -13,13 +13,8 @@ export class ConstructionSite {
     this.frame = this.frame.bind(this);
     this.terrain = [[0,390],[75,365],[145,378],[220,345],[300,365],[380,330],[470,355],[555,340],[640,370],[720,345],[810,370],[900,350],[960,365]];
     this.crew = [
-      {id:1,name:"Operário 1",x:90,speed:17,phase:0,job:"walk",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}},
-      {id:2,name:"Operário 2",x:210,speed:0,phase:1.8,job:"hammer",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#f2eee2",mustache:true}},
-      {id:3,name:"Operário 3",x:455,speed:10,phase:3.1,job:"carry",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}},
-      {id:4,name:"Operário 4",x:730,speed:0,phase:4.4,job:"dig",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:false,gloveColor:"#e9b949",mustache:false}},
-      {id:5,name:"Operário 5",x:835,speed:0,phase:2.2,job:"build",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}}
-    ];
-  }
+      {id:1,name:"Operário 1",x:450,speed:9,phase:0,job:"walk",appearance:{helmet:"#e9b949",overalls:"#e56d36",boots:"#594536",gloves:true,gloveColor:"#e9b949",mustache:false}}
+    ];  }
   setWorker(source) { const target=this.crew[0]; if(!target)return false; if(source)target.customImage=source; else delete target.customImage; this.draw(); return true; }
   addWorker(appearance) {
     if (this.crew.length >= 20) return null;
