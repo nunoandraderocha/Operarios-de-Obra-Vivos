@@ -35,7 +35,15 @@
   <section class="drawer" id="workerPanel" aria-label="Criar e personalizar operário" hidden>
     <div class="drawer-head"><div><span class="drawer-kicker">PERSONALIZAÇÃO</span><h2>O teu operário</h2></div><button class="close-drawer" type="button" aria-label="Fechar">×</button></div>
     <p>Descarrega o molde, pinta-o e carrega o desenho para o ver na obra.</p>
-    <div class="actions"><a class="button secondary" href="assets/template-operario.svg" download="molde-operario.svg">Descarregar molde</a><label class="button secondary file-label">Escolher desenho<input id="imageInput" type="file" accept="image/*"></label></div>
+    <div class="template-gallery">
+      <a class="template-card" href="assets/operarios/pintor.svg" download="molde-pintor.svg"><span>🎨</span><strong>Pintor</strong><small>Rolo e pincel</small></a>
+      <a class="template-card" href="assets/operarios/carrinho.svg" download="molde-carrinho.svg"><span>🛒</span><strong>Pedreiro</strong><small>Carrinho de mão</small></a>
+      <a class="template-card" href="assets/operarios/cimento.svg" download="molde-cimento.svg"><span>🧱</span><strong>Betoneiro</strong><small>Misturar cimento</small></a>
+      <a class="template-card" href="assets/operarios/geral.svg" download="molde-operario.svg"><span>👷</span><strong>Obreiro</strong><small>Ferramentas</small></a>
+      <a class="template-card" href="assets/operarios/empilhador.svg" download="molde-empilhador.svg"><span>🚜</span><strong>Empilhador</strong><small>Conduzir máquina</small></a>
+      <a class="template-card" href="assets/operarios/pá.svg" download="molde-pa.svg"><span>⛏️</span><strong>Terraplanagem</strong><small>Pá e escavação</small></a>
+    </div>
+    <div class="actions"><label class="button secondary file-label">Carregar desenho pintado<input id="imageInput" type="file" accept="image/*"></label></div>
     <div class="preview-wrap"><img id="preview" alt="Pré-visualização do desenho carregado" hidden><p id="emptyPreview">Ainda não escolheste um desenho.</p></div>
     <button id="animateBtn" disabled type="button">Dar vida ao operário</button>
     <p id="status" role="status" aria-live="polite">Carrega um desenho para começar.</p>
