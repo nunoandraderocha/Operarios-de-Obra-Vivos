@@ -61,9 +61,9 @@ export class ConstructionSite {
   drawWorker(x,y,phase,job,index=0,appearance={}) {
     const c=this.ctx,cycle=Math.sin(phase*7),action=Math.sin(phase*5);
     const bob=job==="walk"||job==="carry"?Math.abs(cycle)*1.5:Math.abs(action);
-    c.save();c.translate(x,y-bob);
+    c.save();c.translate(x,y-bob);c.scale(0.7,0.7);
     if(appearance.customImage) {
-      const source=appearance.customImage,scale=48/source.height,w=source.width*scale,h=source.height*scale;
+      const source=appearance.customImage,scale=64/source.height,w=source.width*scale,h=source.height*scale;
       c.drawImage(source,-w/2,-h,w,h);
     } else if(this.spriteReady) {
       const sprite=appearance.tintedSprite||this.spriteSheet,frame=this.spriteFrame(phase,job);
