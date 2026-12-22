@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Debug — Estaleiro</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}
+    body{font-family:system-ui,sans-serif}
+    .yard{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#fff}
+    .asset{position:absolute;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
+    .reference{left:2%;top:3%;width:26%;height:29%;object-fit:contain}
+    .bulldozer{left:4%;bottom:7%;width:17%;height:26%}
+    .excavator{left:23%;bottom:6%;width:21%;height:31%}
+    .crane{right:1%;top:2%;width:43%;height:57%}
+    .mixer{left:43%;bottom:7%;width:18%;height:28%}
+    .truck{right:19%;bottom:6%;width:20%;height:29%}
+    .building{right:4%;bottom:4%;width:23%;height:48%}
+    @media(max-width:700px){
+      html,body{overflow:auto}
+      .yard{min-height:100dvh;height:auto;aspect-ratio:3/4;overflow:hidden}
+      .reference{left:2%;top:2%;width:36%;height:22%}
+      .bulldozer{left:2%;bottom:5%;width:27%;height:22%}
+      .excavator{left:27%;bottom:5%;width:30%;height:25%}
+      .crane{right:0;top:1%;width:56%;height:44%}
+      .mixer{left:4%;top:43%;width:27%;height:20%}
+      .truck{right:4%;bottom:6%;width:30%;height:23%}
+      .building{right:4%;top:37%;width:34%;height:34%}
+    }
+    img{pointer-events:none}
+  </style>
+</head>
+<body>
+  <main class="yard" aria-label="Estaleiro de construção — página de debug">
+    <img class="asset reference" src="https://imgix.bustle.com/scary-mommy/2021/06/28/construction-coloring-page-5.jpg?w=768&amp;h=593&amp;fit=crop&amp;crop=faces" alt="Imagem de referência de um estaleiro" draggable="false">
+    <img class="asset bulldozer" src="https://coloringzebra.com/wp-content/uploads/mini-bulldozer-coloring-page-2026-09-510x680.png" alt="Demolidora" draggable="false">
+    <img class="asset excavator" src="https://coloringzebra.com/wp-content/uploads/excavator-coloring-page-2026-09.png" alt="Escavadora" draggable="false">
+    <img class="asset crane" src="https://artincontext.org/wp-content/uploads/2026/09/construction-coloring-page-crane-at-sunset.jpg" alt="Grua e estrutura em construção" draggable="false">
+    <img class="asset mixer" src="https://clubedocolorir.com.br/img/veiculos/betoneira-para-colorir.webp" alt="Betoneira" draggable="false">
+    <img class="asset truck" src="https://static.vecteezy.com/ti/vetor-gratis/p1/5163331-betoneira-colorir-pagina-isolada-para-criancas-gratis-vetor.jpg" alt="Camião ilustrado" draggable="false">
+    <img class="asset building" src="https://www.coloryourname.net/images/generations/miniatures/750/moncoloriage_4745_nome_4.webp" alt="Prédio em construção" draggable="false">
+  </main>
+</body>
+</html>
